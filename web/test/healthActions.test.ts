@@ -639,7 +639,7 @@ test('every string the Health keys, legends and live strip render is in all eigh
   assert.ok(keys.has('Checking the result…') && keys.has('Recent repairs'), 'the Health strings are no longer found -- the scan or the files changed');
   assert.ok(keys.size >= 120, `only ${keys.size} strings found in the Health files -- the scan itself is broken`);
   const locales = readdirSync(join(ROOT, 'public/locales')).filter((f) => f.endsWith('.json'));
-  assert.equal(locales.length, 8, `expected eight locale files, found ${locales.join(', ')}`);
+  assert.equal(locales.length, 9, `expected nine locale files, found ${locales.join(', ')}`);
   for (const f of locales) {
     const d = JSON.parse(read(`public/locales/${f}`));
     const missing = [...keys].filter((k) => !(k in d) || !String(d[k]).trim());

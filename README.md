@@ -295,8 +295,8 @@ uninstalling — is in **[the desktop guide](docs/DESKTOP.md)**. No Linux or Win
 ## Translations
 
 The interface ships in **English, Spanish, French, German, Portuguese (Brazil), Russian, Japanese, Chinese
-and Arabic**, with right-to-left layout for Arabic. Pick one under **Profile → Settings → General → Language**; the choice
-follows your account to other devices.
+(Simplified and Traditional, Taiwan) and Arabic**, with right-to-left layout for Arabic. Pick one under **Profile → Settings → General → Language**; the choice
+follows your account to other devices. The Traditional Chinese (`zh-TW`) file and the fork notes are in [docs/ZH-TW.md](docs/ZH-TW.md).
 
 **Everything except English is machine-assisted and has not been checked by a native speaker.** If something
 reads wrong, it is one JSON file per language in [`web/public/locales/`](web/public/locales) and the keys are

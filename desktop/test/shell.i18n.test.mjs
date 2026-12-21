@@ -33,7 +33,9 @@ test('OS locale -> shell language, and the page bundles', () => {
   // Reintroduce by mapping pt-* to English in pickLang: `pt-PT` is no longer pt-BR.
   assert.equal(pickLang('de-AT'), 'de');
   assert.equal(pickLang('pt-PT'), 'pt-BR');
-  assert.equal(pickLang('zh-TW'), 'zh');
+  assert.equal(pickLang('zh-TW'), 'zh-TW');
+  assert.equal(pickLang('zh-Hant-HK'), 'zh-TW');
+  assert.equal(pickLang('zh-CN'), 'zh');
   assert.equal(pickLang('ko'), 'en');
   assert.equal(translator('fr')('tray.restartUpdate', { v: '0.45.0' }), 'Redémarrer pour passer à 0.45.0');
   assert.deepEqual(Object.keys(pageStrings('ja', 'first.')).sort(), Object.keys(S.en).filter((k) => k.startsWith('first.')).sort());

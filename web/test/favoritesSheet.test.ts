@@ -30,7 +30,7 @@ test('the sheet drags, moves a step and removes, and saves the whole order to th
 });
 
 test("the sheet's one new sentence is in every language", () => {
-  for (const lang of ['ar', 'de', 'es', 'fr', 'ja', 'pt-BR', 'ru', 'zh']) {
+  for (const lang of ['ar', 'de', 'es', 'fr', 'ja', 'pt-BR', 'ru', 'zh', 'zh-TW']) {
     const d = JSON.parse(read(`public/locales/${lang}.json`));
     const k = 'Home shows your favorites in this order. Drag one into place, or move it with its arrows.';
     assert.ok(d[k] && d[k] !== k, `${lang} lacks the sheet's sentence`);

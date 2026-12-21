@@ -176,7 +176,7 @@ test('in the reader\'s language: the count shortened their way and isolated, the
 test('every new string is in all eight languages, and the Sort key says each order once', () => {
   // localeCoverage.test.ts holds every key to the eight files; this names the release's own, so a key renamed in code
   // and left behind in the files fails here by name.
-  assert.deepEqual(LOCALES, ['ar', 'de', 'es', 'fr', 'ja', 'pt-BR', 'ru', 'zh']);
+  assert.deepEqual(LOCALES, ['ar', 'de', 'es', 'fr', 'ja', 'pt-BR', 'ru', 'zh', 'zh-TW']);
   for (const lang of LOCALES) {
     const d = dict(lang);
     for (const k of NEW_KEYS) assert.ok(typeof d[k] === 'string' && d[k].trim(), `${lang}.json has no "${k}"`);

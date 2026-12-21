@@ -291,7 +291,7 @@ test('every word this says is in all eight languages, the counted pairs included
     '1 source needs attention', '{n} sources need attention', '1 source could not finish in time', '{n} sources could not finish in time',
     'Testing… {elapsed} of up to {max}', 'Checking {done} of {total}', 'Last tested {when} with the Test button',
   ];
-  for (const lang of ['ar', 'de', 'es', 'fr', 'ja', 'pt-BR', 'ru', 'zh']) {
+  for (const lang of ['ar', 'de', 'es', 'fr', 'ja', 'pt-BR', 'ru', 'zh', 'zh-TW']) {
     const dict = JSON.parse(readFileSync(join(ROOT, 'public/locales', `${lang}.json`), 'utf8')) as Record<string, string>;
     for (const w of words) {
       assert.ok(dict[w]?.trim(), `${lang} has no "${w}"`);

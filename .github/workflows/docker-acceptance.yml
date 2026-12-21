@@ -1,0 +1,238 @@
+name: Docker acceptance (zh-TW)
+
+# Acceptance for the zh-TW fork: build Dockerfile.aio for amd64 and arm64 with Buildx (QEMU for arm64,
+# push=false, no registry login), validate the merged Compose files, then start only the main `uchiyomi`
+# service on amd64 and check /livez, /healthz, the home page and /locales/zh-TW.json.
+# Nothing is published, deployed or pushed to a registry.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/docker-acceptance.yml'
+      - 'Dockerfile.aio'
+      - 'deploy/docker-compose.yml'
+      - 'deploy/docker-compose.zh-TW.yml'
+      - 'web/**'
+      - 'bff/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-acceptance-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOCKER_BUILDKIT: "1"
+
+jobs:
+  build-multiarch:
+    name: Build Dockerfile.aio (${{ matrix.arch }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, platform: linux/amd64 }
+          - { arch: arm64, platform: linux/arm64 }
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up QEMU (arm64 emulation)
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: arm64,arm
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build ${{ matrix.platform }} (no push)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ./Dockerfile.aio
+          platforms: ${{ matrix.platform }}
+          push: false
+          load: false
+          tags: uchiyomi:acceptance-${{ matrix.arch }}
+          cache-from: type=gha,scope=aio-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=aio-${{ matrix.arch }}
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Dockerfile.aio — ${{ matrix.platform }}"
+            echo "- Result: ${{ job.status }}"
+            echo "- Push: \`false\` (no registry login, image not published)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  compose-config:
+    name: Validate compose (deploy + zh-TW override)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: docker compose version
+        run: docker compose version
+
+      - name: Resolve the merged configuration
+        run: |
+          set -euo pipefail
+          mkdir -p compose-out
+          docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.zh-TW.yml config > compose-out/resolved.yml
+          echo '--- services'; docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.zh-TW.yml config --services | tee compose-out/services.txt
+          echo '--- images';  docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.zh-TW.yml config --images | tee compose-out/images.txt
+          # The override must build the main service from this fork's Dockerfile.aio and tag it uchiyomi:zh-tw.
+          grep -q 'image: uchiyomi:zh-tw' compose-out/resolved.yml
+          grep -q 'dockerfile: Dockerfile.aio' compose-out/resolved.yml
+          # Only the main service is overridden; the solver and the extension engine keep the official images.
+          grep -q 'image: ghcr.io/flaresolverr/flaresolverr:latest' compose-out/resolved.yml
+          grep -q 'image: ghcr.io/angelosha/uchiyomi:engine-v2.4.2366' compose-out/resolved.yml
+          test "$(wc -l < compose-out/services.txt)" -eq 3
+
+      - name: Show the resolved main service
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import yaml
+          cfg = yaml.safe_load(open('compose-out/resolved.yml'))
+          svc = cfg['services']['uchiyomi']
+          summary = {k: svc.get(k) for k in ('image', 'build', 'ports', 'container_name')}
+          import json; print(json.dumps(summary, indent=2))
+          assert 'build' in svc, 'uchiyomi service has no build section after merge'
+          assert svc['image'] == 'uchiyomi:zh-tw', svc['image']
+          PY
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: compose-resolved
+          path: compose-out/
+          retention-days: 7
+
+  run-amd64:
+    name: Run amd64 container and check HTTP + zh-TW
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    needs: [build-multiarch, compose-config]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build linux/amd64 locally
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ./Dockerfile.aio
+          platforms: linux/amd64
+          push: false
+          load: true
+          tags: uchiyomi:zh-tw
+          cache-from: type=gha,scope=aio-amd64
+
+      - name: Start only the uchiyomi service with the zh-TW compose files
+        env:
+          PUBLIC_ORIGIN: http://127.0.0.1:8080
+          WEB_PORT: "8080"
+        run: |
+          set -euo pipefail
+          docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.zh-TW.yml up -d --no-build uchiyomi
+          docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.zh-TW.yml ps
+
+      - name: HTTP acceptance checks
+        run: |
+          set -euo pipefail
+          BASE=http://127.0.0.1:8080
+          echo '· waiting for /livez'
+          for i in $(seq 1 60); do curl -fsS -o /dev/null "$BASE/livez" && break; sleep 2; done
+          echo '· waiting for /healthz'
+          for i in $(seq 1 90); do curl -fsS -o /dev/null "$BASE/healthz" && break; sleep 2; done
+
+          echo '--- /livez';   curl -fsS -w '\nHTTP %{http_code}\n' "$BASE/livez"
+          echo '--- /healthz'; curl -fsS -w '\nHTTP %{http_code}\n' "$BASE/healthz"
+
+          echo '--- / (home)'
+          CODE=$(curl -sS -o /tmp/home.html -w '%{http_code}' "$BASE/")
+          echo "HTTP $CODE, $(wc -c < /tmp/home.html) bytes"
+          test "$CODE" = "200"
+          grep -qi '<html' /tmp/home.html
+          grep -qi 'uchiyomi' /tmp/home.html
+
+          echo '--- /locales/zh-TW.json'
+          CODE=$(curl -sS -o /tmp/zh-TW.json -w '%{http_code}' "$BASE/locales/zh-TW.json")
+          echo "HTTP $CODE, $(wc -c < /tmp/zh-TW.json) bytes"
+          test "$CODE" = "200"
+          python3 - <<'PY'
+          import json, sys
+          raw = open('/tmp/zh-TW.json', encoding='utf-8').read()
+          d = json.loads(raw)                      # raises if not valid JSON
+          assert isinstance(d, dict) and '_meta' in d, 'not the locale document'
+          meta = d['_meta']
+          strings = len(d) - 1
+          print('valid JSON:', True, '| _meta.language:', meta.get('language'), '| strings:', strings, '| _meta.strings:', meta.get('strings'))
+          assert meta.get('language') == 'zh-TW'
+          assert meta.get('strings') == strings
+          assert strings > 4000
+          for key, want in [('Settings', '設定'), ('Sign out', '登出'), ('Loading…', '載入中…'), ('Cancel', '取消')]:
+              assert d.get(key) == want, (key, d.get(key), want)
+          print('sample translations OK: Settings=%s, Sign out=%s, Loading…=%s' % (d['Settings'], d['Sign out'], d['Loading…']))
+          PY
+
+          echo '--- container status'; docker ps --filter name=^/uchiyomi$ --format '{{.Names}} {{.Status}} {{.Ports}}'
+
+      - name: Seed an admin account for the existing Puppeteer i18n walk
+        run: |
+          set -euo pipefail
+          curl -fsS -X POST http://127.0.0.1:8080/api/setup -H 'content-type: application/json' \
+            -d '{"displayName":"E2E","username":"e2e","password":"e2e-passw0rd-123"}' | head -c 300; echo
+          sleep 3
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install web tooling (Puppeteer)
+        working-directory: ./web
+        run: |
+          npm ci --no-audit --no-fund
+          npx puppeteer browsers install chrome
+
+      - name: Existing Puppeteer i18n walk (all locales incl. zh-TW)
+        working-directory: ./web
+        env:
+          BASE: http://127.0.0.1:8080
+          E2E_USER: e2e
+          E2E_PASS: e2e-passw0rd-123
+          OUT: test/e2e/shots-i18n
+        run: node test/e2e/i18n.mjs
+
+      - name: Keep the i18n screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: i18n-screenshots
+          path: web/test/e2e/shots-i18n/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Container logs and teardown (no volume removal)
+        if: always()
+        run: |
+          docker logs uchiyomi > /tmp/uchiyomi-logs.txt 2>&1 || true
+          tail -n 80 /tmp/uchiyomi-logs.txt || true
+          docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.zh-TW.yml down --remove-orphans || true
+          docker ps -a || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: uchiyomi-container-logs
+          path: /tmp/uchiyomi-logs.txt
+          retention-days: 7
+          if-no-files-found: ignore

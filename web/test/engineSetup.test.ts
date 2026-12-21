@@ -204,7 +204,7 @@ test('every word of the setup screen is translated in all eight languages', () =
   assert.ok(keys.size >= 50, `only ${keys.size} strings found -- the scan is broken`);
   const dir = join(ROOT, 'public/locales');
   const locales = readdirSync(dir).filter((f) => f.endsWith('.json'));
-  assert.equal(locales.length, 8);
+  assert.equal(locales.length, 9);
   for (const f of locales) {
     const d = JSON.parse(readFileSync(join(dir, f), 'utf8'));
     const missing = [...keys].filter((k) => !(k in d) || !String(d[k]).trim());

@@ -197,7 +197,7 @@ test('every locale file carries the same keys', () => {
   // in a browser run; this says so in a unit test instead.
   const dir = join(ROOT, 'public/locales');
   const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
-  assert.equal(files.length, 8, `expected 8 locale files, found ${files.length}`);
+  assert.equal(files.length, 9, `expected 9 locale files, found ${files.length}`);
   const es = new Set(Object.keys(JSON.parse(read('public/locales/es.json'))));
   for (const f of files) {
     const d = JSON.parse(readFileSync(join(dir, f), 'utf8'));

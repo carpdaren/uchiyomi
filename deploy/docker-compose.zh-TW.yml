@@ -1,0 +1,19 @@
+# 使用本 Fork 建置含 zh-TW（繁體中文／台灣）的 Uchiyomi
+#
+# 官方 `deploy/docker-compose.yml` 的 `ghcr.io/angelosha/uchiyomi:latest` 尚未內建 zh-TW，所以這個
+# override 只把 `uchiyomi` 服務改成從本 fork 的原始碼、用官方 `Dockerfile.aio` 建置，其餘服務、磁碟區、
+# 網路與環境變數全部沿用官方 compose，不另做一份。
+#
+# 用法（在 repo 根目錄執行）：
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.zh-TW.yml up -d --build
+#
+# 之後更新：
+#   git pull && docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.zh-TW.yml up -d --build
+#
+# 若不指定 `-f deploy/docker-compose.zh-TW.yml`，就是原本的官方映像（English、简体中文等，不含 zh-TW）。
+services:
+  uchiyomi:
+    build:
+      context: ..
+      dockerfile: Dockerfile.aio
+    image: uchiyomi:zh-tw
