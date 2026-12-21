@@ -126,7 +126,7 @@ test('every key the app translates is in all eight locale files, non-empty, with
   // key's placeholders" fails for it: the number would never be filled in.
   const keys = appKeys();
   const files = readdirSync(join(ROOT, 'public/locales')).filter((f) => f.endsWith('.json')).sort();
-  assert.deepEqual(files, ['ar.json', 'de.json', 'es.json', 'fr.json', 'ja.json', 'pt-BR.json', 'ru.json', 'zh.json']);
+  assert.deepEqual(files, ['ar.json', 'de.json', 'es.json', 'fr.json', 'ja.json', 'pt-BR.json', 'ru.json', 'zh-TW.json', 'zh.json']);
   for (const f of files) {
     const dict = JSON.parse(readFileSync(join(ROOT, 'public/locales', f), 'utf8')) as Record<string, unknown>;
     const meta = dict._meta as { strings?: unknown } | undefined;

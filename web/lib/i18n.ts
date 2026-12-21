@@ -20,7 +20,8 @@ export const LOCALES = [
   { code: 'pt-BR', name: 'Português (Brasil)', dir: 'ltr' },
   { code: 'ru', name: 'Русский', dir: 'ltr' },
   { code: 'ja', name: '日本語', dir: 'ltr' },
-  { code: 'zh', name: '中文', dir: 'ltr' },
+  { code: 'zh', name: '简体中文', dir: 'ltr' },
+  { code: 'zh-TW', name: '繁體中文（台灣）', dir: 'ltr' },
   { code: 'ar', name: 'العربية', dir: 'rtl' },
 ] as const;
 
@@ -44,6 +45,10 @@ export function detectLocale(): Locale {
   for (const raw of navigator.languages ?? [navigator.language]) {
     if (!raw) continue;
     if (isLocale(raw)) return raw;
+    // A Traditional Chinese browser (`zh-Hant`, `zh-Hant-HK`, `zh-HK`, `zh-MO`) gets zh-TW; a
+    // Simplified one (`zh-CN`, `zh-Hans`, `zh-SG`) keeps falling through to `zh` below, since both
+    // share the base language and `zh` is listed first.
+    if (/^zh[-_](hant|tw|hk|mo)\b/i.test(raw)) return 'zh-TW';
     const base = raw.split('-')[0];
     const hit = LOCALES.find((l) => l.code === base || l.code.split('-')[0] === base);
     if (hit) return hit.code;

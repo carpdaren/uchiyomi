@@ -62,7 +62,7 @@ test('every new string is in all eight locale files', () => {
     assert.ok(src.includes(`tr('${k}'`) || src.includes(`'${k}'`), `"${k}" is no longer rendered -- update this list`);
   }
   const files = readdirSync(join(ROOT, 'public/locales')).filter((f) => f.endsWith('.json'));
-  assert.equal(files.length, 8);
+  assert.equal(files.length, 9);
   for (const f of files) {
     const d = JSON.parse(read(`public/locales/${f}`));
     // "Webtoon" and "Vertical" are the same word in several languages, so only presence is required of them.

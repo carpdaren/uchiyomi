@@ -12,7 +12,7 @@ const BASE = process.env.BASE || 'http://127.0.0.1:18140';
 const OUT = process.env.OUT || 'test/e2e/shots-i18n';
 mkdirSync(OUT, { recursive: true });
 
-const LOCALES = ['en', 'es', 'fr', 'de', 'pt-BR', 'ru', 'ja', 'zh', 'ar'];
+const LOCALES = ['en', 'es', 'fr', 'de', 'pt-BR', 'ru', 'ja', 'zh-TW', 'zh', 'ar'];
 const fails = [];
 const b = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 const p = await b.newPage();

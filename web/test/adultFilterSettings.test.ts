@@ -120,7 +120,7 @@ test('every new string is in all eight locale files', () => {
       `"${k}" is no longer rendered -- update this list`);
   }
   const files = readdirSync(join(ROOT, 'public/locales')).filter((f) => f.endsWith('.json'));
-  assert.equal(files.length, 8);
+  assert.equal(files.length, 9);
   for (const f of files) {
     const d = JSON.parse(read(`public/locales/${f}`));
     const missing = keys.filter((k) => !(k in d) || !String(d[k]).trim() || d[k] === k);

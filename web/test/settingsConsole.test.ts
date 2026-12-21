@@ -220,7 +220,7 @@ test('every string the new consoles render is in all eight locale files', () => 
   // 150 has lost its regex, not its strings.
   assert.ok(keys.size >= 150, `only ${keys.size} strings found across the new consoles -- the scan itself is broken`);
   const locales = localeFiles();
-  assert.equal(locales.length, 8, `expected eight locale files, found ${locales.join(', ')}`);
+  assert.equal(locales.length, 9, `expected nine locale files, found ${locales.join(', ')}`);
   for (const f of locales) {
     const missing = missingIn(f, keys);
     assert.deepEqual(missing, [], `${missing.length} of the consoles' strings are missing from ${f}: ${missing.slice(0, 12).join(' | ')}${missing.length > 12 ? ' | …' : ''}`);

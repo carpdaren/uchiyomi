@@ -143,7 +143,7 @@ test('the wall ends on the card while anyone asked has not answered, and skeleto
 test('the two new strings are in all eight languages', () => {
   const dir = join(ROOT, 'public/locales');
   const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
-  assert.equal(files.length, 8);
+  assert.equal(files.length, 9);
   for (const f of files) {
     const d = JSON.parse(readFileSync(join(dir, f), 'utf8')) as Record<string, string>;
     for (const k of ['Still loading', 'Asking every source · tap one to browse it alone']) {

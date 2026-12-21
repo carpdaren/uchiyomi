@@ -134,7 +134,7 @@ test('every string the dialog renders is in all eight locale files', () => {
   assert.ok(keys.has('Loading chapter list…'), 'the loading line is no longer rendered -- the scan or the dialog changed');
   assert.ok(keys.size >= 40, `only ${keys.size} strings found in the dialog -- the scan itself is broken`);
   const locales = readdirSync(join(ROOT, 'public/locales')).filter((f) => f.endsWith('.json'));
-  assert.equal(locales.length, 8, `expected eight locale files, found ${locales.join(', ')}`);
+  assert.equal(locales.length, 9, `expected nine locale files, found ${locales.join(', ')}`);
   for (const f of locales) {
     const d = JSON.parse(read(`public/locales/${f}`));
     const missing = [...keys].filter((k) => !(k in d) || !String(d[k]).trim());

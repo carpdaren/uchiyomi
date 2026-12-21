@@ -190,7 +190,7 @@ test('every string the search renders is in all eight locale files', () => {
     assert.ok(keys.has(k), `"${k}" is no longer rendered by the page -- the scan or the page changed`);
   }
   const locales = readdirSync(join(ROOT, 'public/locales')).filter((f) => f.endsWith('.json'));
-  assert.equal(locales.length, 8, `expected eight locale files, found ${locales.join(', ')}`);
+  assert.equal(locales.length, 9, `expected nine locale files, found ${locales.join(', ')}`);
   for (const f of locales) {
     const d = JSON.parse(read(`public/locales/${f}`));
     const missing = [...keys].filter((k) => !(k in d) || !String(d[k]).trim());

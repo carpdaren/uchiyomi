@@ -212,7 +212,7 @@ test('the new words are in all eight languages, and none is an English copy', ()
     'Not in your library', 'Next in the story', 'Trending manga', 'Trending manhua'];
   const dir = join(ROOT, 'public/locales');
   const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
-  assert.equal(files.length, 8);
+  assert.equal(files.length, 9);
   for (const f of files) {
     const d = JSON.parse(readFileSync(join(dir, f), 'utf8')) as Record<string, string>;
     for (const k of words) {

@@ -213,7 +213,7 @@ test('every string the import screens render is in all eight locale files', () =
   assert.ok(keys.size >= 70, `only ${keys.size} tr() keys found on the import screens — the extractor lost them`);
   const dir = join(ROOT, 'public/locales');
   const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
-  assert.equal(files.length, 8);
+  assert.equal(files.length, 9);
   for (const f of files) {
     const d = JSON.parse(readFileSync(join(dir, f), 'utf8'));
     const missing = [...keys].filter((k) => !(k in d) || !String(d[k]).trim());

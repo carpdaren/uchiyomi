@@ -68,7 +68,7 @@ test('the sheet says how many it hides as a label, which reads right at 1 in eve
   // A label takes any number. Reintroduce the sentence: the sheet's key is not this one, and the old one is back.
   const src = read('components/SourcesSheet.tsx');
   assert.match(src, /tr\('Hidden now: \{n\}\.', \{ n: series\.hiddenNotices \?\? 0 \}\)/, 'the hidden count is not the label');
-  for (const lang of ['ar', 'de', 'es', 'fr', 'ja', 'pt-BR', 'ru', 'zh']) {
+  for (const lang of ['ar', 'de', 'es', 'fr', 'ja', 'pt-BR', 'ru', 'zh', 'zh-TW']) {
     const loc = JSON.parse(read(`public/locales/${lang}.json`));
     assert.equal(loc['{n} hidden now.'], undefined, `${lang} still carries the counted sentence`);
     assert.ok(loc['Hidden now: {n}.']?.includes('{n}'), `${lang} has no label for the hidden count`);
@@ -78,7 +78,7 @@ test('the sheet says how many it hides as a label, which reads right at 1 in eve
 test('the Settings page is called by its own name in every language', () => {
   // fr said "Réglages" where its Settings page is "Paramètres": the sheet and Edit details point at a page by a name it
   // does not carry. A stem, for languages that decline it (ru "в Настройках"). Reintroduce "Réglages": fr fails.
-  for (const lang of ['ar', 'de', 'es', 'fr', 'ja', 'pt-BR', 'ru', 'zh']) {
+  for (const lang of ['ar', 'de', 'es', 'fr', 'ja', 'pt-BR', 'ru', 'zh', 'zh-TW']) {
     const loc = JSON.parse(read(`public/locales/${lang}.json`));
     const settings: string = loc['Settings'];
     const stem = settings.slice(0, Math.max(2, settings.length - 1));

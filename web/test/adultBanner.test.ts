@@ -75,7 +75,7 @@ test('the Show 18+ chips stay two-way', () => {
 });
 
 test('its line is translated in all eight languages, not English copies', () => {
-  for (const lang of ['ar', 'de', 'es', 'fr', 'ja', 'pt-BR', 'ru', 'zh']) {
+  for (const lang of ['ar', 'de', 'es', 'fr', 'ja', 'pt-BR', 'ru', 'zh', 'zh-TW']) {
     const d = JSON.parse(read(`public/locales/${lang}.json`)) as Record<string, string>;
     const v = d['18+ titles are showing.'];
     assert.ok(v && v !== '18+ titles are showing.', `${lang}: ${v}`);
