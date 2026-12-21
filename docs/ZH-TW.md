@@ -16,10 +16,12 @@
 | `web/lib/i18n.ts` | `LOCALES` 加入 `zh-TW`（顯示名稱「繁體中文（台灣）」），原本 `zh` 標示為「简体中文」；`detectLocale()` 讓 `zh-TW` / `zh-Hant` / `zh-Hant-HK` 等瀏覽器自動選到 `zh-TW`，`zh-CN` / `zh-Hans` 仍選 `zh` |
 | `web/test/zhTw.test.ts` | 新增 3 個測試：語言選單、瀏覽器語言偵測、語系檔確實是繁體且不含簡體字 |
 | `web/test/*.test.ts`、`web/test/e2e/i18n.mjs` | 原本寫死「8 個語系」的清單與計數改為 9，並把 `zh-TW` 納入既有語系檢查 |
+| `desktop/src/i18n.js` | 桌面殼層（系統匣、通知、首次啟動頁）同步加入 `zh-TW` 94 條字串；`pickLang()` 讓 `zh-TW`／`zh-Hant`／`zh-HK` 選到 `zh-TW`，`zh-CN`／`zh-Hans` 維持 `zh`（官方 `desktop/test/shell.i18n.test.mjs` 要求桌面與網頁語系一致） |
+| `desktop/test/shell.i18n.test.mjs` | 對應更新 `pickLang('zh-TW')` 預期值並補上 `zh-Hant-HK`、`zh-CN` 案例 |
 | `deploy/docker-compose.zh-TW.yml` | Compose override：只把 `uchiyomi` 服務改成用官方 `Dockerfile.aio` 從本 fork 建置，其餘沿用官方 `deploy/docker-compose.yml` |
 | `docs/ZH-TW.md` | 本文件 |
 
-核心程式（閱讀器、下載器、來源引擎、API、資料庫結構）完全沒有修改，上游更新可直接合併。
+核心功能（閱讀器、下載器、來源引擎、API、資料庫結構）完全沒有修改，上游更新可直接合併；桌面殼層只多了 zh-TW 語系字串。
 
 ## 2. 部署方式
 

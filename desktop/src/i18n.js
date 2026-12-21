@@ -1,7 +1,7 @@
 // @ts-check
 'use strict';
 /**
- * The shell's own words (tray, notifications, dialogs, the loading and first-run pages), in the same nine
+ * The shell's own words (tray, notifications, dialogs, the loading and first-run pages), in the same ten
  * languages as the web app. Everything inside the window is the web app's and comes from its locale files;
  * these are the few sentences the app says before the server is up or from outside the window, so they
  * follow the operating system's language (`app.getLocale()`).
@@ -873,14 +873,114 @@ const S = {
     'server.change': '更换服务器…',
     'server.local': '改为在这台电脑上使用',
   },
+  'zh-TW': {
+    'tray.open': '開啟 Uchiyomi',
+    'tray.check': '檢查新章節',
+    'tray.login': '登入時啟動',
+    'tray.quit': '退出 Uchiyomi',
+    'tray.restartUpdate': '重啟並更新到 {v}',
+    'tray.downloadUpdate': '新版本 {v} — 下載',
+    'tray.verify': 'Uchiyomi 需要你驗證 {host}',
+    'note.checking': '正在檢查新章節…',
+    'note.busy': 'Uchiyomi 已在檢查新章節。',
+    'note.repair': '正在進行修復，請在完成後再試。',
+    'note.checkRetry': '無法開始檢查新章節。請開啟 Uchiyomi 後重試。',
+    'note.checkUnavailable': '無法連線 Uchiyomi 來檢查新章節。請開啟應用後重試。',
+    'note.tray': 'Uchiyomi 會在這裡繼續執行，以便接收新章節。可從此圖示退出。',
+    'loading.title': '正在啟動 Uchiyomi',
+    'loading.sub': '正在開啟你的書庫…',
+    'loading.failed': 'Uchiyomi 無法啟動',
+    'loading.retry': '重試',
+    'loading.logs': '開啟日誌資料夾',
+    'first.title': 'Uchiyomi 要把漫畫存放在哪裡？',
+    'first.body': '你下載的所有內容都會以普通檔案的形式儲存在此資料夾中，你可以檢視和備份它們。請選擇空間充足的磁碟。',
+    'first.choose': '選擇…',
+    'first.use': '使用此資料夾',
+    'first.anyway': '仍然使用',
+    'first.free': '可用 {n} GB',
+    'restore.pick': '選擇備份 (db.sql.gz)',
+    'restore.title': '從備份恢復',
+    'restore.ask': '要恢復 {date} 的備份嗎？',
+    'restore.detail': '書庫的資料庫和設定將被此備份中的內容替換，漫畫檔案不受影響。恢復前，Uchiyomi 會先在備份資料夾中保留當前資料庫的副本。',
+    'restore.ok': '恢復',
+    'restore.cancel': '取消',
+    'restore.failed': '無法恢復備份',
+    'restore.server': '此備份來自 Uchiyomi 伺服器。桌面應用暫時無法恢復伺服器的備份。',
+    'tray.switchServer': '切換伺服器…',
+    'tray.useLocal': '改為在這臺電腦上使用',
+    'tray.forget': '忘記此伺服器…',
+    'tray.toServer': '改為連線我的伺服器…',
+    'forget.ask': '要忘記 {name} 嗎？',
+    'forget.detail': '這會讓你登出，並刪除此應用在這臺電腦上為該伺服器儲存的內容：離線章節、設定和已信任的證書。伺服器上的內容不會改變。之後 Uchiyomi 會重新啟動，並詢問你想如何使用它。',
+    'forget.ok': '忘記',
+    'first.back': '返回',
+    'welcome.title': '你想如何使用 Uchiyomi？',
+    'welcome.body': '以後可以通過 Uchiyomi 圖示切換（Windows 在系統托盤，Mac 在選單欄）。',
+    'welcome.local': '在這臺電腦上',
+    'welcome.localBody': '一切都在這臺電腦上執行：你的書庫、下載和來源。無需其他設定。',
+    'welcome.localGo': '在這臺電腦上使用',
+    'welcome.server': '連線我的伺服器',
+    'welcome.serverBody': '你已經在家裡或網上執行 Uchiyomi 伺服器。此應用會在獨立視窗中開啟它，你的書庫仍保留在伺服器上。',
+    'welcome.serverGo': '連線伺服器',
+    'welcome.addrTitle': '連線到你的 Uchiyomi 伺服器',
+    'welcome.addrBody': '輸入你在瀏覽器中開啟 Uchiyomi 時使用的地址。',
+    'welcome.addrExample': '例如 https://manga.example.com 或 http://192.168.1.10:8080',
+    'welcome.httpNote': '通過普通 http 無法儲存章節以供離線閱讀。建議使用 https 地址。',
+    'welcome.connect': '連線',
+    'welcome.connecting': '正在連線…',
+    'welcome.connected': '已連線到 {name}',
+    'welcome.back': '返回',
+    'welcome.cancel': '取消',
+    'welcome.portal': '{host} 會先把你帶到 {portal} 的登入頁面。如果那是你自己的登入門戶，請繼續並在那裡登入。',
+    'welcome.portalGo': '繼續',
+    'welcome.signinFirst': '{host} 要求你先登入（HTTP {status}）：伺服器前面有一個登入頁面。如果那是你自己的，請繼續並在那裡登入。',
+    'welcome.errInvalid': '這看起來不像網址。請像在瀏覽器中一樣輸入，例如 https://manga.example.com。',
+    'welcome.errScheme': '這裡只支援 http:// 和 https:// 地址。',
+    'welcome.errCredentials': '請不要在地址中包含使用者名稱和密碼。你會在伺服器自己的頁面上登入。',
+    'welcome.errUnreachable': 'Uchiyomi 無法連線到 {host}（{detail}）。請檢查地址，並確認這臺電腦能存取該伺服器：處於同一網路，或通過你的 VPN。',
+    'welcome.errTryHttp': 'Uchiyomi 嘗試了 https://。如果你的伺服器地址以 http:// 開頭，請完整輸入。',
+    'welcome.errTls': '無法與 {host} 建立安全連線（{detail}）。',
+    'welcome.errNotUchiyomi': '{host} 有回應，但它不是 Uchiyomi 伺服器。',
+    'welcome.errPath': 'Uchiyomi 必須位於地址的根路徑：不支援帶路徑的地址，例如 {path}。',
+    'welcome.errDesktop': '該地址是 Uchiyomi Desktop 應用，而不是伺服器。請改為連線你的 Uchiyomi 伺服器。',
+    'welcome.errHttp': '{host} 返回了錯誤（HTTP {status}）。Uchiyomi 伺服器是否正在執行？',
+    'welcome.errBasicAuth': '{host} 在顯示 Uchiyomi 之前要求輸入密碼（伺服器前面的代理設定的密碼提示）。桌面應用暫不支援這種方式。',
+    'cert.title': '要信任此伺服器的證書嗎？',
+    'cert.body': '這臺電腦無法識別 {host} 出示的安全證書。如果伺服器是你自己用自簽名證書搭建的，這很正常。請先核對指紋與你伺服器上的是否一致，然後再信任它：Uchiyomi 會記住此證書，並在它發生變化時提醒你。',
+    'cert.host': '伺服器',
+    'cert.fingerprint': 'SHA-256 指紋',
+    'cert.issuer': '頒發者',
+    'cert.expires': '有效期至',
+    'cert.trust': '信任此伺服器',
+    'cert.changedTitle': '此伺服器的證書已更改',
+    'cert.changedBody': '{host} 出示的證書與你之前信任的不同。證書續期或更換時會出現這種情況，有人攔截連線時也會如此。只有在你自己更換了證書時才繼續。',
+    'cert.before': '之前信任的',
+    'cert.now': '當前出示的',
+    'cert.replace': '信任新證書…',
+    'cert.replaceSure': '是，替換已信任的證書',
+    'cert.beforeOs': '此電腦信任的證書',
+    'cert.osBody': '{host} 以前出示的是此電腦信任的證書，現在出示的證書此電腦無法識別——有人攔截連線時就是這樣，因此沒有載入任何內容。如果你把伺服器的證書換成了自己製作的證書，請在 Uchiyomi 圖示中選擇“忘記此伺服器”，然後重新連線。',
+    'welcome.connectedAt': '已連線到 {origin} 上的 {name}',
+    'welcome.moved': '{host} 將 Uchiyomi 轉到了 {origin}。只有在這是你的伺服器時才繼續。',
+    'server.errTitle': '無法連線到 {name}',
+    'server.errBody': '伺服器沒有回應。它可能已關閉或正在重啟，或者這臺電腦不在它的網路中。',
+    'server.certRefused': '伺服器的證書不受信任，因此沒有載入任何內容。',
+    'server.retry': '重試',
+    'server.change': '更換伺服器…',
+    'server.local': '改為在這臺電腦上使用',
+  },
 };
 
 const LANGS = Object.keys(S);
 
 /** The shell language for an OS locale like `de-AT`, `pt-PT`, `zh-Hant-TW`: the nearest one we have. */
 function pickLang(locale) {
-  const l = String(locale || '').toLowerCase();
+  const l = String(locale || '').toLowerCase().replace(/_/g, '-');
   if (l.startsWith('pt')) return 'pt-BR';
+  // Traditional Chinese (`zh-TW`, `zh-Hant`, `zh-Hant-HK`, `zh-HK`, `zh-MO`) goes to zh-TW; Simplified
+  // (`zh-CN`, `zh-Hans`, `zh-SG`, bare `zh`) keeps the Simplified bundle, as the web app does.
+  if (l === 'zh' || /^zh-(hans|cn|sg)(-|$)/.test(l)) return 'zh';
+  if (l.startsWith('zh')) return 'zh-TW';
   const two = l.slice(0, 2);
   return LANGS.includes(two) ? two : 'en';
 }
