@@ -7,10 +7,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { api, img } from '@/lib/api';
 import { Series } from '@/lib/types';
 import { useWideViewport } from './ui';
-import { HeroArt } from './MosaicArt';
-import { PhoneHeroCover } from './PhoneHeroCover';
+import { ART } from '@/lib/art';
 import { HeroTitle } from './HeroTitle';
-import { backdropSources } from '@/lib/art';
 import { applyCover } from '@/lib/theme';
 import { IcPlay, IcHeart, IcChevronLeft, IcChevronRight } from './icons';
 import { useReducedMotion } from 'framer-motion';
@@ -69,16 +67,11 @@ export function HeroCarousel({ slides }: { slides: Series[] }) {
   }, [i, n, stopped]);
   useEffect(() => { if (cur?.color) applyCover(cur.color); }, [cur?.color]);
 
-  // preload the NEXT slide's backdrop while the current one shows → rotation never waits on the network
+  // Warm the next slide's title logo while the shared background remains cached.
   const wide = useWideViewport();
   useEffect(() => {
     if (n < 2) return;
     const nxt = slides[(i + 1) % n];
-    // A phone's hero is the cover (components/PhoneHeroCover.tsx), so a phone warms the next cover instead.
-    if (nxt) { const im = new Image(); im.src = wide ? backdropSources(nxt.id, nxt.autoHero, { hero: true, wide }, '')[0] : img.seriesThumb(nxt.id, nxt.artVersion, 1600); }
-    // And its title logo, which only a computer draws (HeroTitle `logo={wide}`): fetched only once its slide showed, the
-    // next title waited for it at every turn. Reintroduce by dropping it: "the carousel warms the next slide's logo" in
-    // titleArt.test.ts.
     const nextLogo = wide && nxt ? titleLogoUrl(nxt.id, nxt.titleArt) : null;
     if (nextLogo) { const lm = new Image(); lm.src = nextLogo; }
   }, [i, n, slides, wide]);
@@ -98,12 +91,10 @@ export function HeroCarousel({ slides }: { slides: Series[] }) {
     >
       <AnimatePresence>
         <motion.div key={cur.id} initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: EASE }} className="absolute inset-0">
-          {/* real art pulled from the internet (AniList) — sharp banner in the hero; for a series AniList has no banner
-              for, the one the server made from its own pages (v0.51.0), as whole strips (UI refresh, components/MosaicArt.tsx);
-              genre-banner fallback. Scrims stay light so the actual art shows: legibility gradient only bottom-start. */}
-          {/* On a phone the slide is its series' cover, filling the hero (v0.67.1, the owner: the strips "still show the
-              mashup of panels on phone"), as the series page's since v0.67.0. A computer keeps the banner and the strips. */}
-          {wide ? <HeroArt series={cur} hero className="absolute inset-0" /> : <PhoneHeroCover id={cur.id} version={cur.artVersion} still={reduced} />}
+          {/* Shared reading illustration for the home hero on all screen sizes. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={ART.loginWall} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-ink-950/20" />
           <div className="absolute inset-0 hidden bg-linear-to-t from-ink-950 via-ink-950/30 to-transparent lg:block" />
           <div className="absolute inset-0 hidden bg-linear-to-r from-ink-950/65 via-ink-950/20 to-transparent rtl:bg-linear-to-l lg:block" />
           {/* A phone's cover is shown: a fade at the foot for the title and keys, not the desktop's wash across it. */}
