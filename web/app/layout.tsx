@@ -36,7 +36,7 @@ const titleAction = localFont({ src: './fonts/BarlowCondensed-Bold.woff2', varia
 const titleFantasy = localFont({ src: './fonts/Cinzel-latin.woff2', variable: '--ff-title-fantasy', display: 'swap', weight: '400 900', preload: false });
 
 export const metadata: Metadata = {
-  title: 'Uchiyomi — your self-hosted manga server',
+  title: '團結就是力量',
   description: 'Read, download and keep up with your manga, manhwa and webtoons, on your own server.',
   manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Uchiyomi' },

@@ -6,8 +6,6 @@ import { useAuth } from '@/lib/auth';
 import { api, ApiError } from '@/lib/api';
 import { noteServerDesktop } from '@/lib/desktop';
 import { providerOnly, type AuthConfig } from '@/lib/authConfig';
-import { ART } from '@/lib/art';
-import { Mark, Wordmark } from './Brand';
 import { t as tr } from '@/lib/i18n';
 import { acknowledgeNativeAppControls, hasNativeAppActions, nativeSignInHost, requestNativeAppAction } from '@/lib/native';
 
@@ -199,18 +197,11 @@ export function LoginScreen({ beforeProviderSignIn, cancelHref, credentialsOnly 
 
   return (
     <div className="relative flex min-h-screen-d flex-col items-center justify-center overflow-hidden px-6">
-      {/* A wall of cover art, tilted. Built from this app's own key art (scripts/login-wall.py), never from
-          the library: this screen is pre-auth, so anything here is visible to anyone who can reach the
-          server. The scrims below are what carry the form's contrast -- the image itself is deliberately
-          brighter than it looks here, because these layers darken it. */}
-      <div className="absolute inset-0">
+      {/* Decorative reading illustration, served as a single lightweight WebP. */}
+      <div className="absolute inset-0" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <motion.img
-          src={ART.loginWall}
-          // The browser picks by device pixel ratio: a 2K screen at DPR 2 needs 5120 device pixels, and
-          // handing it the 2560 one produced exactly the softness this is here to fix.
-          srcSet={`${ART.loginWall} 2560w, ${ART.loginWall2x} 5120w`}
-          sizes="100vw"
+          src="/art/login-wall.webp"
           alt=""
           initial={still ? false : { scale: 1.1, opacity: 0 }}
           animate={still ? { opacity: 1 } : { scale: 1, opacity: 1 }}
@@ -238,9 +229,10 @@ export function LoginScreen({ beforeProviderSignIn, cancelHref, credentialsOnly 
         className="relative z-10 w-full max-w-sm"
       >
         <div className="mb-8 flex flex-col items-center text-center">
-          <Mark size={56} />
-          <Wordmark className="mt-5 text-5xl drop-shadow-[0_2px_20px_rgba(0,0,0,0.6)]" />
-          <p className="mt-2 text-sm text-fog-300">{mode === 'setup' ? tr('Welcome — create your admin account.') : tr('Your library, your way.')}</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icons/reading-mark.svg" width={56} height={56} alt="" aria-hidden="true" />
+          <h1 className="mt-5 text-[clamp(2rem,10vw,3rem)] font-bold tracking-tight text-fog-50 drop-shadow-[0_2px_20px_rgba(0,0,0,0.6)]">團結就是力量</h1>
+          <p className="mt-2 text-sm text-fog-300"><strong>エロは正義。芸術は自由。草</strong></p>
         </div>
 
         {mode === 'desktop' && (
