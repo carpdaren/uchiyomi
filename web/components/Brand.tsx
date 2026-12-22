@@ -1,3 +1,8 @@
+// Text shown in the signed-in navigation.
+export function AppBrand({ className = '' }: { className?: string }) {
+  return <span className={`shrink-0 whitespace-nowrap font-bold text-fog-50 ${className}`}>團結就是力量</span>;
+}
+
 export function Wordmark({ className = '' }: { className?: string }) {
   return (
     <span className={`font-brand font-bold tracking-tight ${className}`}>

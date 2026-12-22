@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { Mark, Wordmark } from './Brand';
+import { AppBrand } from './Brand';
 import { RingIcon } from './ProgressRing';
 import { ringProps } from './DownloadsRing';
 import { useHealthSummary, HEALTH_HREF } from './HealthAlert';
@@ -153,10 +153,8 @@ export function Sidebar({ nativeCompact = false }: { nativeCompact?: boolean }) 
         className={`absolute inset-y-0 start-0 flex flex-col overflow-hidden px-3 pb-4 pt-3 ${
           open ? 'w-64 border-e border-white/[0.06] glass-strong shadow-lift' : 'w-full rail-scrim'}${
           reduced ? '' : ' transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]'}`}>
-        {/* Named by the wordmark's own text, faded rather than removed while the rail is closed. */}
-        <Link href="/" className="mb-4 flex h-10 shrink-0 items-center gap-3">
-          <span aria-hidden className="grid w-12 shrink-0 place-items-center"><Mark size={32} /></span>
-          <span className={`transition-opacity ${open ? 'opacity-100' : 'opacity-0'}`}><Wordmark className="text-xl" /></span>
+        <Link href="/" className={`mb-4 flex h-10 shrink-0 items-center ${open ? '' : '-mx-3 justify-center'}`}>
+          <AppBrand className={open ? 'text-xl' : 'text-xs'} />
         </Link>
         <div data-lenis-prevent className="-mx-3 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overflow-x-hidden px-3 hide-scrollbar">
           {main.map((i) => i.href === '/library' && downloader
